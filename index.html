@@ -1,208 +1,185 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MySite</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-        font-family: Arial, sans-serif;
-        }
-        a {
-            color: white;
-            text-decoration: none;
-        }
-        a:hover {
-            color: #2F6B9A;
-            text-decoration: underline;
-        }
-    </style>
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ArslanAli Portfolio — Home &amp; Service Summary</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-                  <!--Navbar start Here-->
-    <div style="display: flex; flex-direction:row;  align-items: center;background-color: #12304A; 
-    justify-content: space-around;  color: white;">
-        <div style="padding: 8px;"><h1>My<span style="color: #2F6B9A;">Site</span></h1></div>
-        <div style="display: flex;flex-direction: row;align-items: center; justify-content: space-around;">
-            <nav style="display: flex; gap: 30px;">
-                <a href="#home">Home</a>
-                <a href="#about">About</a>
-                <a href="#service">Service</a>
-                <a href="#contact">Contact</a>
-            </nav>
-        </div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">Arslan<span>Ali</span></a>
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="index.html" class="active">Home</a>
+        <a href="planner.html">Project Planner</a>
+        <a href="registration.html">Project Inquiry</a>
+      </nav>
     </div>
-                <!--hero start here --> 
-    <div id="home" style="background-color: #F7F9FC; min-height: 300px; width: 100%;">
-      <div style="display: flex;  padding-left: 150px; margin:auto ;">
+  </header>
 
-          <div style="width: 40%; display: flex; align-items: start; flex-direction: column;padding-top: 30px;">
-              <h5 style="color: #2F6B9A; text-decoration: solid;font-weight: 800;">HTML Assignment #1</h5>
-              <h1 style="color: #12304A; font-weight: 700;font-size: 42px;">Internet &<br> <span style="color: #2F6B9A;">Web Fundamentals</span></h1>
-              <p style="color: #5B6770; padding-top: 5px;">The <strong>Internet</strong> is a global network of interconnected <br> computer networks. It allows computers, smartphones, servers and other devices to communicate with each other.</p>
-               <div style="display: flex; gap: 20px; padding-top: 20px;">
-                   <button style="padding: 8px; background-color: #2F6B9A; border-color: #2F6B9A; border-radius: 10px; color: white;">Get Started</button>
-                   <button style="padding: 8px; background: transparent; border-radius: 10px; color: #12304A;">Learn More</button>
-                </div>
-                
-            </div>
-
-            <div style="width: 60%; height: 300px; background-image: url(./imges/banner.jpg); background-size: cover; background-position:center; border-radius: 5px; margin-left:40px;"></div>
-            </div>
-            
-             
-            
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Web Technologies — Assignment #3</p>
+          <h1 id="hero-heading" class="hero-title">
+            Arslan Ali's <span>Portfolio &amp; Cost Planner</span>
+          </h1>
+          <p class="hero-copy">
+            Welcome to my extended portfolio application. Explore available web design and
+            frontend development services, build a custom project plan with live quotations
+            and budget checks, and submit a validated project inquiry—all powered by client-side
+            HTML, CSS, and JavaScript without a server.
+          </p>
+          <div class="hero-actions">
+            <a href="planner.html" class="btn btn-primary">Open Project Planner</a>
+            <a href="registration.html" class="btn btn-outline">Send Project Inquiry</a>
+            <button type="button" class="btn btn-outline" onclick="showWelcomeMessage()">
+              Welcome Note
+            </button>
+          </div>
         </div>
+        <div class="hero-media">
+          <img src="./imges/banner.jpg" alt="Workspace laptop displaying web design layout">
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Summary Section (Calculated from data.js via Embedded JavaScript) -->
+    <section class="section" aria-labelledby="summary-heading">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Live Catalogue Overview</p>
+          <h2 id="summary-heading">Available Portfolio Services Summary</h2>
+          <p>
+            The summary figures below are calculated dynamically on page load from our shared
+            service catalogue in <code>data.js</code>.
+          </p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <p class="stat-label">Available Services</p>
+            <p class="stat-value" id="summary-count">--</p>
+          </div>
+          <div class="stat-card">
+            <p class="stat-label">Lowest Unit Price</p>
+            <p class="stat-value" id="summary-min-price">--</p>
+          </div>
+          <div class="stat-card">
+            <p class="stat-label">Highest Unit Price</p>
+            <p class="stat-value" id="summary-max-price">--</p>
+          </div>
+          <div class="stat-card">
+            <p class="stat-label">Service Categories</p>
+            <p class="stat-value" id="summary-categories">--</p>
+          </div>
+        </div>
+
+        <div class="notice-box" role="note">
+          <p>
+            <strong>JavaScript Requirement Notice:</strong>
+            The interactive service summary, Project Cost Planner, and Project Inquiry form rely
+            on JavaScript running in your browser. If scripting is disabled or unavailable on your
+            device, please contact Arslan Ali directly by email at
+            <strong>arslan.ali@ArslanAli-studio.example</strong> or by phone at
+            <strong>+92-300-0000000</strong> to request a manual quotation.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="index.html" style="color: white;">Arslan<span>Ali</span></a>
+      <nav class="footer-links" aria-label="Footer Navigation">
+        <a href="index.html">Home</a>
+        <a href="planner.html">Project Planner</a>
+        <a href="registration.html">Project Inquiry</a>
+      </nav>
+      <div class="social-links">
+        <a href="https://github.com/" aria-label="GitHub Profile" target="_blank" rel="noopener noreferrer">
+          <img src="./imges/github.png" alt="GitHub icon">
+        </a>
+        <a href="registration.html" aria-label="Direct Inquiry">
+          <img src="./imges/social.png" alt="Social icon">
+        </a>
+        <a href="planner.html" aria-label="Project Cost Planner">
+          <img src="./imges/social%20(1).png" alt="Portfolio icon">
+        </a>
+      </div>
     </div>
-               <!--our features section -->
-    <div id="service" style="display: flex; flex-direction: column; margin: 20px; ">
-        <h1 style="text-align: center; padding: 10px;">Our Features</h1>
-        <h4 style="color: #5B6770; text-align: center; padding-bottom: 10px;"> <i>We Focus on clean Desgin and Simple solutions to give you the best experience</i></h4>
+  </footer>
 
-        <div style="display: flex; flex-direction: row; align-items: center; gap: 20px; padding: 15px; margin: 50px;">
-            <div style="box-shadow: #E8EEF3; border: 1px solid #D4DDE5; padding: 20px; border-radius: 10px; display: flex; flex-direction: column; ">
-                <img style="width: 40px;height: 40px;"  src="./imges/code.png" alt="">
-                <h3 style="padding: 3px;">Clean Code</h3>
-                <p style="color: #5B6770; padding: 3px;">organized and easy maintain HTML&CSS Code</p>
-            </div>
+  <!-- Load shared data first so SERVICE_CATALOGUE is defined before embedded summary script runs -->
+  <script src="data.js"></script>
+  <script>
+    /**
+     * Inline event handler target for the Home page "Welcome Note" button.
+     */
+    function showWelcomeMessage() {
+      const rate = BUSINESS_RULES.discountRatePercent;
+      const charge = BUSINESS_RULES.serviceChargePkr;
+      alert(
+        "Welcome to Arslan Ali's Portfolio & Project Cost Planner!\n\n" +
+        "Browse " + SERVICE_CATALOGUE.length + " services, unlock a " + rate + "% discount " +
+        "when selecting 3+ distinct services, and note the flat PKR " + charge + " studio service charge."
+      );
+    }
 
-            <div style="box-shadow: #E8EEF3; border: 1px solid #D4DDE5; padding: 20px; border-radius: 10px; display: flex; flex-direction: column; ">
-                <img style="width: 40px;height: 40px;" src="./imges/monitor.png" alt="">
-                <h3 style="padding: 3px;">Responsive Desgin</h3>
-                <p style="color: #5B6770; padding: 3px;">organized and easy maintain HTML&CSS Code</p>
-            </div>
+    /**
+     * Embedded JavaScript: computes catalogue count, lowest price, highest price,
+     * and unique category count directly from SERVICE_CATALOGUE in data.js.
+     */
+    function renderHomeSummary() {
+      const countEl = document.getElementById("summary-count");
+      const minEl = document.getElementById("summary-min-price");
+      const maxEl = document.getElementById("summary-max-price");
+      const catEl = document.getElementById("summary-categories");
 
-            <div style="box-shadow: #E8EEF3; border: 1px solid #D4DDE5; padding: 20px; border-radius: 10px; display: flex; flex-direction: column; ">
-                <img style="width: 40px;height: 40px;" src="./imges/speedometer.png" alt="">
-                <h3 style="padding: 3px;">Fast Performance</h3>
-                <p style="color: #5B6770; padding: 3px;">organized and easy maintain HTML&CSS Code</p>
-            </div>
+      if (!Array.isArray(SERVICE_CATALOGUE) || SERVICE_CATALOGUE.length === 0) {
+        countEl.textContent = "0";
+        minEl.textContent = "PKR 0.00";
+        maxEl.textContent = "PKR 0.00";
+        catEl.textContent = "0";
+        return;
+      }
 
-            <div style="box-shadow: #E8EEF3; border: 1px solid #D4DDE5; padding: 20px; border-radius: 10px; display: flex; flex-direction: column; ">
-                <img style="width: 40px;height: 40px;" src="./imges/user.png" alt="">
-                <h3 style="padding: 3px;">User Focused</h3>
-                <p style="color: #5B6770; padding: 3px;">organized and easy maintain HTML&CSS Code</p>
-            </div>
-        </div>
+      let lowestPrice = SERVICE_CATALOGUE[0].price;
+      let highestPrice = SERVICE_CATALOGUE[0].price;
+      const seenCategories = [];
 
-    </div>
+      for (let i = 0; i < SERVICE_CATALOGUE.length; i++) {
+        const record = SERVICE_CATALOGUE[i];
+        if (record.price < lowestPrice) {
+          lowestPrice = record.price;
+        }
+        if (record.price > highestPrice) {
+          highestPrice = record.price;
+        }
+        if (!seenCategories.includes(record.category)) {
+          seenCategories.push(record.category);
+        }
+      }
 
+      countEl.textContent = String(SERVICE_CATALOGUE.length);
+      minEl.textContent = "PKR " + lowestPrice.toFixed(2);
+      maxEl.textContent = "PKR " + highestPrice.toFixed(2);
+      catEl.textContent = String(seenCategories.length);
 
-    <!--about section -->
-    <div id="about" style="background-color: #F7F9FC; margin-top: 30px; min-height: 300px; display: flex; flex-direction: row;">
-        <div style="width: 50%; padding: 30px; margin-left: 50px;">
-          <img style=" border-radius: 20px  ; width: 100%; height: 250px; object-fit:cover; object-position: center;" src="./imges/about.jpg" alt="">
-        </div>
+      console.log("Home summary calculated from data.js:", {
+        count: SERVICE_CATALOGUE.length,
+        lowestPrice: lowestPrice,
+        highestPrice: highestPrice,
+        categories: seenCategories
+      });
+    }
 
-        <div style="display: flex;flex-direction: column; padding: 30px; margin-right: 80px; width: 50%;">
-             <h5 style="color: #2F6B9A; text-decoration: solid;font-weight: 800;">About Me</h5>
-              <h1 style="color: #12304A; font-weight: 700;font-size: 42px;">I'm <span style="color: #2F6B9A;">Arslan ALi</span></h1>
-              <p style="color: #5B6770; padding-top: 5px;">I'm a beginner web developer, learning and building websites using HTML and CSS. I enjoy turning ideas into clean and responsive designs. My goal is to keep improving and create websites that look good and work well. </p>
-               <div style="display: flex; gap: 20px; padding-top: 20px;">
-                   <button style="padding: 8px; background-color: #2F6B9A; border-color: #2F6B9A; border-radius: 10px; color: white;">Contact Me</button>
-                   <button style="padding: 8px; background: transparent; border-radius: 10px; color: #12304A;">Learn More</button>
-                </div>
-
-        </div>
-        
-    </div>
-
-    <!-- learning journey section -->
-    <div id="journey" style="background-color: #F7F9FC; margin-top: 30px; padding: 35px 20px 40px;">
-        <h2 style="text-align: center; color: #12304A; margin-bottom: 8px;">My Learning Journey</h2>
-        <p style="text-align: center; color: #5B6770; margin-bottom: 20px;">Small steps, practical projects, and continuous improvement.</p>
-        <table style="width: 90%; margin: auto; border-collapse: collapse; border-radius: 12px; overflow: hidden; color: #12304A; background-color: white;">
-            <thead>
-                <tr style="background-color: #12304A; color: white;">
-                    <th style="padding: 12px; border: 1px solid #D4DDE5; text-align: left;">Stage</th>
-                    <th style="padding: 12px; border: 1px solid #D4DDE5; text-align: left;">What I Learned</th>
-                    <th style="padding: 12px; border: 1px solid #D4DDE5; text-align: center;">Progress</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td style="padding: 12px; border: 1px solid #D4DDE5;">01. Foundation</td>
-                    <td style="padding: 12px; border: 1px solid #D4DDE5; color: #5B6770;">HTML structure, headings, links, images, and tables</td>
-                    <td style="padding: 12px; border: 1px solid #D4DDE5; text-align: center;">Completed</td>
-                </tr>
-                <tr style="background-color: #F7F9FC;">
-                    <td style="padding: 12px; border: 1px solid #D4DDE5;">02. Design</td>
-                    <td style="padding: 12px; border: 1px solid #D4DDE5; color: #5B6770;">CSS colors, spacing, layouts, and responsive design</td>
-                    <td style="padding: 12px; border: 1px solid #D4DDE5; text-align: center;">In Progress</td>
-                </tr>
-                <tr>
-                    <td style="padding: 12px; border: 1px solid #D4DDE5;">03. Next Goal</td>
-                    <td style="padding: 12px; border: 1px solid #D4DDE5; color: #5B6770;">JavaScript interactions and dynamic websites</td>
-                    <td style="padding: 12px; border: 1px solid #D4DDE5; text-align: center;">Coming Soon</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-
-    <!--Contact section -->
-    <div id="contact" style="display: flex; flex-direction: row; align-items: start;  margin-top: 20px; min-height: 300px; margin:50px; gap: 85px;padding-left: 20px;">
-        <div style="width: 50%; display: flex; flex-direction: column; ">
-                        <h5 style="color: #2F6B9A; text-decoration: solid;font-weight: 800;">Get In Touch</h5>
-                         <h1 style="color: #12304A; font-weight: 700;font-size: 42px;">Contact<span style="color: #2F6B9A;">Me</span></h1>
-                            <p style="color: #5B6770; padding-top: 5px;">Have a project in mind or just want to say Hello? <br>Feel free to reach out. I'm always open to discussing new ideas,<br> creative projects, or opportunities to be part of your visions.
-            </p>
-        </div>
-
-
-        <div style="display: flex;flex-direction: column; border:1px solid #D4DDE5; box-shadow: #E8EEF3; justify-content: left; align-items: start; padding: 20px; border-radius: 10px;">
-            <form style="display: flex; flex-direction: column; gap: 10px;">
-                <div style="display: flex; flex-direction:row;gap: 5px;">
-                    <div style="display: flex; flex-direction: column;gap: 5px;">
-                        <label for="">Name *</label>
-                        <input style="padding: 5px; border-radius: 10px; border: 2px solid gray;" type="text" placeholder="Enter Your Name" required>
-                    </div>
-                    <div style="display: flex; flex-direction: column;gap: 5px;">
-                        <label for="">Email *</label>
-                        <input style="padding: 5px; border-radius: 10px; border: 2px solid gray;" type="text" placeholder="Enter Your Email" required>
-                    </div>
-                 </div>
-                 <div style="display: flex; flex-direction: column;gap: 5px;">
-                        <label for="">Subject</label>
-                        <input style="padding: 5px; border-radius: 10px; border: 2px solid gray;" type="text" placeholder="Enter Your Subject">
-                    </div>
-                     <div style="display: flex; flex-direction: column;gap: 5px;">
-                        <label for="">Message *</label>
-                        <textarea style="padding: 5px; border-radius: 10px; border: 2px solid gray; min-height: 80px;display: flex;justify-content: start; align-items: start; width: 100%;" type="text" placeholder="Write Your Message" required></textarea>
-                    </div>
-                    <button style="color:white; background-color: #2F6B9A;padding: 10px ;border: none;border-radius: 15px;">Send</button>
-            </form>
-        </div>
-    </div>
-
-    <!--Footer Section -->
-    <div style="display: flex; flex-direction:row;  align-items: center;background-color: #12304A;
-    justify-content: space-around;  color: white;">
-        <div style="padding: 8px; "><h1>My<span style="color: #2F6B9A;">Site</span></h1></div>
-        <div style="display: flex;flex-direction: row;align-items: center; ">
-            <nav style="display: flex; gap: 30px;">
-                <a href="#home">Home</a>
-                <a href="#about">About</a>
-                <a href="#service">Service</a>
-                <a href="#contact">Contact</a>
-            </nav>
-        </div>
-        <div style="display: flex;flex-direction: row;  gap: 20px; padding: 10px;">
-            <a href="">
-                <img src="./imges/github.png" style="width: 30px;" alt="">
-            </a>
-             <a href="">
-                <img src="./imges/social.png" style="width: 30px;" alt="">
-            </a>
-             <a href="">
-                <img src="./imges/social (1).png" style="width: 30px;" alt="">
-            </a>
-        </div>
-    </div>
-
-
+    renderHomeSummary();
+  </script>
 </body>
 </html>

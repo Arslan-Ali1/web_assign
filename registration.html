@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ArslanAli Portfolio — Project Inquiry Form</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">Arslan<span>Ali</span></a>
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="index.html">Home</a>
+        <a href="planner.html">Project Planner</a>
+        <a href="registration.html" class="active">Project Inquiry</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <p class="eyebrow">Step 3: Submit a Project Request</p>
+        <h1>Project Inquiry &amp; Booking Request</h1>
+        <p>
+          Complete the form below with your project preferences. All inputs are validated
+          client-side before a booking confirmation summary is generated.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container form-layout">
+        <div class="panel">
+          <h2>Client &amp; Project Details</h2>
+
+          <form id="inquiry-form" class="form-grid" novalidate>
+            <div class="form-field">
+              <label for="full-name">Full Name *</label>
+              <input
+                type="text"
+                id="full-name"
+                name="fullName"
+                placeholder="e.g. Ayesha Khan"
+                required
+              >
+              <span class="field-error" id="error-full-name" aria-live="polite"></span>
+            </div>
+
+            <div class="form-field">
+              <label for="email">Email Address *</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="e.g. client@example.com"
+                required
+              >
+              <span class="field-error" id="error-email" aria-live="polite"></span>
+            </div>
+
+            <div class="form-field">
+              <label for="age">Age (16–65) *</label>
+              <input
+                type="text"
+                inputmode="numeric"
+                id="age"
+                name="age"
+                placeholder="Enter age between 16 and 65"
+                required
+              >
+              <span class="field-error" id="error-age" aria-live="polite"></span>
+            </div>
+
+            <div class="form-field">
+              <label for="preferred-date">Preferred Start Date *</label>
+              <input
+                type="date"
+                id="preferred-date"
+                name="preferredDate"
+                required
+              >
+              <span class="field-error" id="error-preferred-date" aria-live="polite"></span>
+            </div>
+
+            <div class="form-field full-width">
+              <label for="project-scope">Project Type *</label>
+              <select id="project-scope" name="projectScope" required>
+                <option value="">-- Select a project type --</option>
+                <option value="Landing Page">Single Landing Page</option>
+                <option value="Personal Portfolio">Personal Portfolio Website</option>
+                <option value="Business Redesign">Business Website Redesign</option>
+                <option value="Interactive Web App">Interactive Front-End Module</option>
+                <option value="Speed & SEO Audit">Speed &amp; SEO Optimization Audit</option>
+              </select>
+              <span class="field-error" id="error-project-scope" aria-live="polite"></span>
+            </div>
+
+            <fieldset id="contact-mode-fieldset">
+              <legend>Preferred Communication Method *</legend>
+              <div class="options-group">
+                <label class="option-label" for="mode-email">
+                  <input type="radio" id="mode-email" name="contactMode" value="Email Updates">
+                  Email Updates
+                </label>
+                <label class="option-label" for="mode-video">
+                  <input type="radio" id="mode-video" name="contactMode" value="Video Call">
+                  Video Call
+                </label>
+                <label class="option-label" for="mode-chat">
+                  <input type="radio" id="mode-chat" name="contactMode" value="WhatsApp / Chat">
+                  WhatsApp / Chat
+                </label>
+              </div>
+              <span class="field-error" id="error-contact-mode" aria-live="polite"></span>
+            </fieldset>
+
+            <fieldset id="deliverables-fieldset">
+              <legend>Requested Deliverables (Select at least one) *</legend>
+              <div class="options-group">
+                <label class="option-label" for="deliv-responsive">
+                  <input
+                    type="checkbox"
+                    id="deliv-responsive"
+                    name="deliverables"
+                    value="Responsive Mobile Layout"
+                  >
+                  Responsive Mobile Layout
+                </label>
+                <label class="option-label" for="deliv-mockup">
+                  <input
+                    type="checkbox"
+                    id="deliv-mockup"
+                    name="deliverables"
+                    value="Custom UI Mockup"
+                  >
+                  Custom UI Mockup
+                </label>
+                <label class="option-label" for="deliv-seo">
+                  <input
+                    type="checkbox"
+                    id="deliv-seo"
+                    name="deliverables"
+                    value="SEO & Semantic Markup"
+                  >
+                  SEO &amp; Semantic Markup
+                </label>
+                <label class="option-label" for="deliv-deploy">
+                  <input
+                    type="checkbox"
+                    id="deliv-deploy"
+                    name="deliverables"
+                    value="Deployment Assistance"
+                  >
+                  Deployment Assistance
+                </label>
+              </div>
+              <span class="field-error" id="error-deliverables" aria-live="polite"></span>
+            </fieldset>
+
+            <div class="form-field full-width">
+              <label for="comments">Project Comments (Optional, max 200 characters)</label>
+              <textarea
+                id="comments"
+                name="comments"
+                rows="4"
+                maxlength="200"
+                placeholder="Share any brief notes about your timeline, pages, or goals..."
+              ></textarea>
+              <div class="char-meta">
+                <span class="field-error" id="error-comments" aria-live="polite"></span>
+                <span id="char-count">0 / 200 characters</span>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Submit Inquiry</button>
+              <button type="reset" class="btn btn-outline">Reset Form</button>
+            </div>
+          </form>
+        </div>
+
+        <aside aria-live="polite">
+          <div id="confirmation-summary" class="summary-card hidden">
+            <h2>Inquiry Confirmed</h2>
+            <p>
+              Thank you! Your project inquiry passed all validation checks and has been
+              prepared with the details below.
+            </p>
+            <ul class="summary-list">
+              <li><strong>Full Name:</strong> <span id="sum-name"></span></li>
+              <li><strong>Email:</strong> <span id="sum-email"></span></li>
+              <li><strong>Age:</strong> <span id="sum-age"></span></li>
+              <li><strong>Preferred Date:</strong> <span id="sum-date"></span></li>
+              <li><strong>Project Type:</strong> <span id="sum-scope"></span></li>
+              <li><strong>Communication:</strong> <span id="sum-mode"></span></li>
+              <li><strong>Deliverables:</strong> <span id="sum-deliverables"></span></li>
+              <li><strong>Comments:</strong> <span id="sum-comments"></span></li>
+            </ul>
+          </div>
+
+          <div id="form-instructions" class="panel">
+            <h2>Inquiry Guidelines</h2>
+            <ul class="summary-list">
+              <li>All required fields marked with * must be completed.</li>
+              <li>Applicant age must be between 16 and 65 inclusive.</li>
+              <li>Preferred start date cannot be earlier than today.</li>
+              <li>Select a project type, communication method, and at least one deliverable.</li>
+              <li>Comments are capped at 200 characters with a live counter.</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="index.html" style="color: white;">Arslan<span>Ali</span></a>
+      <nav class="footer-links" aria-label="Footer Navigation">
+        <a href="index.html">Home</a>
+        <a href="planner.html">Project Planner</a>
+        <a href="registration.html">Project Inquiry</a>
+      </nav>
+      <div class="social-links">
+        <a href="https://github.com/" aria-label="GitHub Profile" target="_blank" rel="noopener noreferrer">
+          <img src="./imges/github.png" alt="GitHub icon">
+        </a>
+        <a href="registration.html" aria-label="Direct Inquiry">
+          <img src="./imges/social.png" alt="Social icon">
+        </a>
+        <a href="planner.html" aria-label="Project Cost Planner">
+          <img src="./imges/social%20(1).png" alt="Portfolio icon">
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="registration.js"></script>
+</body>
+</html>
